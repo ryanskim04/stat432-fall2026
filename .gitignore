@@ -19,6 +19,7 @@
 !/homework/week-[0-9][0-9]/homework-[0-9][0-9].html
 !/homework/week-09/svm-analysis/
 !/homework/week-09/svm-analysis/SKILL.md
+!/homework/week-12/SKILL.md
 
 # Keep only final-project files.
 /project/*
