@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golub leukemia samples: clustering report</title>
+<style>
+  @page { size: letter portrait; margin: 0.48in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #172033; font: 10pt/1.35 Arial, Helvetica, sans-serif; }
+  .report { min-height: 9.9in; page-break-after: always; break-after: page; }
+  h1 { margin: 0 0 3pt; color: #132d4f; font-size: 19pt; line-height: 1.12; }
+  .subtitle { margin: 0 0 9pt; color: #53647a; font-size: 9pt; }
+  h2 { margin: 8pt 0 3pt; color: #18395f; font-size: 11pt; }
+  p { margin: 3pt 0 6pt; }
+  .summary { border-left: 3px solid #3476a8; margin: 7pt 0; padding: 2pt 8pt; }
+  .figure { margin: 3pt auto 0; max-width: 6.7in; }
+  svg { display: block; width: 100%; height: auto; font: 10px Arial, Helvetica, sans-serif; }
+  .legend { display: flex; justify-content: center; gap: 14pt; margin-top: 1pt; font-size: 8.5pt; }
+  .swatch { display: inline-block; width: 8pt; height: 8pt; margin-right: 3pt; border-radius: 50%; vertical-align: -1pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0; font-size: 9pt; }
+  th, td { padding: 3pt 7pt; border-bottom: 1px solid #d5dce5; text-align: center; }
+  th { background: #edf2f7; }
+  th:first-child, td:first-child { text-align: left; }
+  .note { color: #526174; font-size: 8.5pt; }
+  .appendix { page-break-before: always; break-before: page; }
+  .appendix h1 { font-size: 16pt; margin-bottom: 8pt; }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 8pt/1.3 Consolas, "Courier New", monospace; }
+  @media screen {
+    body { max-width: 8.5in; margin: 20px auto; padding: 0 24px; }
+    .report { min-height: 0; padding-bottom: 30px; border-bottom: 1px solid #bbb; }
+    .appendix { padding-top: 20px; }
+  }
+  @media print {
+    .report { height: 9.9in; min-height: 0; overflow: hidden; }
+  }
+</style>
+</head>
+<body>
+<main>
+<section class="report" aria-labelledby="report-title">
+  <h1 id="report-title">Golub leukemia samples: clustering report</h1>
+  <p class="subtitle">Unsupervised analysis of 38 samples and 3,051 gene-expression measurements</p>
+
+  <p class="summary"><strong>Approach.</strong> Excluding sample identifiers and leukemia labels, I centered the already processed expression variables and used the first 10 principal components (62.4% of variance) for clustering. I compared K-means, Ward hierarchical clustering, and spectral clustering over 2–6 groups. Selection considered silhouette, Calinski–Harabasz and Davies–Bouldin scores, group balance, and stability from 40 repeated 30-sample subsamples. K-means with two groups was selected as the simpler, more stable partition; finer partitions gained some separation but were less stable and could produce a singleton. The final fit used 50 starts (seed 2026).</p>
+
+  <h2>Selected result: K-means, two clusters</h2>
+  <p>The clusters contain 25 and 13 samples. Silhouette = 0.190 (weak separation); mean pairwise subsample adjusted Rand index = 0.821 (good reproducibility of this partition under the resampling scheme).</p>
+  <figure class="figure">
+    <svg viewBox="0 0 600 340" role="img" aria-labelledby="plot-title plot-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="plot-title">Golub samples projected onto first two principal components</title>
+      <desc id="plot-desc">K-means cluster 0 is blue and cluster 1 is orange. PCA axes explain 16.5% and 9.9% of gene-expression variance. Clustering used ten components.</desc>
+      <rect width="600" height="340" fill="white"/>
+      <g fill="none" stroke="#e5e7eb">
+        <path d="M52 22V300 M185.2 22V300 M318.5 22V300 M451.8 22V300 M585 22V300"/>
+        <path d="M52 300H585 M52 230.5H585 M52 161H585 M52 91.5H585 M52 22H585"/>
+      </g>
+      <g fill="#334155" text-anchor="middle">
+        <text x="52" y="319">−20</text><text x="185.2" y="319">−8</text><text x="318.5" y="319">4</text><text x="451.8" y="319">16</text><text x="585" y="319">28</text>
+      </g>
+      <g fill="#334155" text-anchor="end">
+        <text x="43" y="304">−16</text><text x="43" y="234.5">−6</text><text x="43" y="165">3</text><text x="43" y="95.5">13</text><text x="43" y="26">23</text>
+      </g>
+      <path d="M52 300H585 M52 22V300" fill="none" stroke="#374151"/>
+      <g fill="#2563eb" fill-opacity=".88" stroke="white" stroke-width="1">
+        <circle cx="175.53" cy="182.55" r="5"><title>sample_01: cluster 0</title></circle>
+        <circle cx="303.44" cy="156.61" r="5"><title>sample_02: cluster 0</title></circle>
+        <circle cx="207.51" cy="22" r="5"><title>sample_03: cluster 0</title></circle>
+        <circle cx="178.49" cy="172.73" r="5"><title>sample_04: cluster 0</title></circle>
+        <circle cx="117.14" cy="260.61" r="5"><title>sample_05: cluster 0</title></circle>
+        <circle cx="243.75" cy="24.11" r="5"><title>sample_06: cluster 0</title></circle>
+        <circle cx="240.44" cy="155.17" r="5"><title>sample_07: cluster 0</title></circle>
+        <circle cx="270.82" cy="162.28" r="5"><title>sample_08: cluster 0</title></circle>
+        <circle cx="185.85" cy="57.38" r="5"><title>sample_09: cluster 0</title></circle>
+        <circle cx="248.60" cy="88.13" r="5"><title>sample_10: cluster 0</title></circle>
+        <circle cx="202.62" cy="80.39" r="5"><title>sample_11: cluster 0</title></circle>
+        <circle cx="61.55" cy="282.62" r="5"><title>sample_13: cluster 0</title></circle>
+        <circle cx="199.99" cy="114.59" r="5"><title>sample_14: cluster 0</title></circle>
+        <circle cx="56.82" cy="253.19" r="5"><title>sample_15: cluster 0</title></circle>
+        <circle cx="103.96" cy="213.10" r="5"><title>sample_16: cluster 0</title></circle>
+        <circle cx="201.94" cy="189.15" r="5"><title>sample_17: cluster 0</title></circle>
+        <circle cx="234.31" cy="202.30" r="5"><title>sample_18: cluster 0</title></circle>
+        <circle cx="167.63" cy="264.15" r="5"><title>sample_19: cluster 0</title></circle>
+        <circle cx="52" cy="300" r="5"><title>sample_20: cluster 0</title></circle>
+        <circle cx="97.27" cy="253.82" r="5"><title>sample_21: cluster 0</title></circle>
+        <circle cx="284.18" cy="197.95" r="5"><title>sample_22: cluster 0</title></circle>
+        <circle cx="235.79" cy="23.83" r="5"><title>sample_23: cluster 0</title></circle>
+        <circle cx="81.29" cy="227.62" r="5"><title>sample_24: cluster 0</title></circle>
+        <circle cx="160.22" cy="253.21" r="5"><title>sample_26: cluster 0</title></circle>
+        <circle cx="252.85" cy="134.62" r="5"><title>sample_27: cluster 0</title></circle>
+      </g>
+      <g fill="#ea580c" fill-opacity=".88" stroke="white" stroke-width="1">
+        <circle cx="350.45" cy="202.94" r="5"><title>sample_12: cluster 1</title></circle>
+        <circle cx="310.89" cy="234.83" r="5"><title>sample_25: cluster 1</title></circle>
+        <circle cx="440.91" cy="214.07" r="5"><title>sample_28: cluster 1</title></circle>
+        <circle cx="430.86" cy="264.97" r="5"><title>sample_29: cluster 1</title></circle>
+        <circle cx="493.10" cy="246.17" r="5"><title>sample_30: cluster 1</title></circle>
+        <circle cx="418.57" cy="162.60" r="5"><title>sample_31: cluster 1</title></circle>
+        <circle cx="405.15" cy="184.44" r="5"><title>sample_32: cluster 1</title></circle>
+        <circle cx="584.32" cy="218.59" r="5"><title>sample_33: cluster 1</title></circle>
+        <circle cx="412.31" cy="182.76" r="5"><title>sample_34: cluster 1</title></circle>
+        <circle cx="388.32" cy="155.94" r="5"><title>sample_35: cluster 1</title></circle>
+        <circle cx="523.72" cy="226.92" r="5"><title>sample_36: cluster 1</title></circle>
+        <circle cx="585" cy="235.85" r="5"><title>sample_37: cluster 1</title></circle>
+        <circle cx="474.17" cy="187.10" r="5"><title>sample_38: cluster 1</title></circle>
+      </g>
+      <text x="318.5" y="337" text-anchor="middle" fill="#334155">PC1 (16.5%)</text>
+      <text transform="translate(13 161) rotate(-90)" text-anchor="middle" fill="#334155">PC2 (9.9%)</text>
+    </svg>
+    <figcaption class="legend">
+      <span><i class="swatch" style="background:#2563eb"></i>Cluster 0 (n = 25)</span>
+      <span><i class="swatch" style="background:#ea580c"></i>Cluster 1 (n = 13)</span>
+    </figcaption>
+  </figure>
+
+  <p class="note">The plot is a two-PC projection; the fit used 10 PCs (62.4% variance). Post-hoc label interpretation only: cluster 0 contains 25 ALL / 0 AML; cluster 1 contains 2 ALL / 11 AML. The expression-only grouping aligns with the known classes for 36 of 38 samples, but silhouette indicates overlap. Small n, many features, projection loss, and tuning sensitivity limit biological conclusions; clusters are not proof of distinct mechanisms.</p>
+</section>
+
+<section class="appendix" aria-labelledby="skill-title">
+  <h1 id="skill-title">Appendix: complete reusable skill (SKILL.md)</h1>
+  <pre>---
+name: unsupervised-learning
+description: "Use for an explicitly invoked unsupervised clustering analysis: compare methods, select and interpret one final clustering, and prepare a concise report."
+user-invocable: true
+disable-model-invocation: true
+---
+
+# Unsupervised clustering analysis
+
+Use only when explicitly invoked. The user supplies the data, observational unit, identifier, clustering variables, optional known labels, and requested report destination separately. Do not assume a dataset or variable names.
+
+## Workflow
+
+1. Validate row/column roles, numeric inputs, sample and feature counts, missing or non-finite values, constants, and duplicates. Exclude identifiers and known labels from every preprocessing, fitting, tuning, and selection step. State any exclusions or justified imputation.
+2. Choose a defensible distance and preprocessing plan for the measurement scale. Center/scale features when appropriate; explain choices for already normalized or sparse data. Fit learned preprocessing on the clustering matrix only. For many features and few observations, consider unsupervised variance filtering and/or PCA; tune the retained features/components without labels. Dimension reduction is preprocessing/visualization, not a clustering algorithm.
+3. Compare at least three distinct algorithms on the same observations and comparable preprocessing: K-means (multiple starts), agglomerative hierarchical clustering (e.g., Ward), and spectral clustering (state graph/affinity and tune a small, justified neighbor/scale range). Include cluster counts over a reasonable range (normally 2–6, bounded by sample size); record seeds and settings. Report failed or degenerate fits rather than hiding them.
+4. Select using clustering evidence only. Compare mean silhouette (higher is better), at least one other internal criterion (e.g., Calinski–Harabasz higher or Davies–Bouldin lower), cluster-size balance, and stability under repeated starts or modest resampling (e.g., adjusted Rand index on shared observations). Prefer coherent, reproducible, nontrivial clusters over a tiny gain in one score; state the primary criterion, trade-offs, and tie-break rule. Do not use labels, label agreement, or downstream prediction to choose features, preprocessing, algorithm, settings, or cluster count.
+5. Refit the chosen configuration on all observations. Present results for that method only: cluster sizes and a legible two-dimensional PCA scatterplot colored by its cluster assignment (show that the axes are a projection, and do not imply the fit used only two dimensions). Do not show a comparison plot or results/table of the unselected clusterings.
+6. Only after selection, use any supplied known labels to interpret the chosen clusters (e.g., a compact cluster-by-label count or agreement statistic). Clearly identify this as post-hoc interpretation, not validation or proof of biological meaning. Discuss overlap, uncertain cases, small sample/high-dimensional limitations, preprocessing and tuning sensitivity, and lack of causal inference.
+
+## Report constraint
+
+Limit the generated analysis report to **one printed page total**, including all text, figures, and tables. Present clustering results from **only one selected method**. The other algorithms may be named briefly, with concise selection criteria and rationale, but must not have their clustering results presented. Prioritize a brief data/method statement, the selected method and settings, its compact figure and key group interpretation, and material limitations. Check printed pagination; keep any requested skill appendix after the report and outside its one-page limit.
+</pre>
+</section>
+</main>
+</body>
+</html>
